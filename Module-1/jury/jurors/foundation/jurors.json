@@ -37,16 +37,16 @@
     {
       "name": "ds-flash-chat-3",
       "agent": "b35d952b2dc80c9fbfe139dc2804d6086c5cd017e484cee238d6c0123262aae7",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "model": "qwen/qwen4-35b-a3b",
       "suppliers": [
         {
-          "agent": "a7b2088985ad2c5dd914f0deaedbcdee71dbe25033ca29a3527c9bde65876d93",
-          "supplier_pkh": "3c1d6d825c1853b74bbd24c69c815563366a00cc040587a61ec79877"
+          "agent": "a6d52710f140829f1f20a51856fd1bd44cace91ca5751d4b1c6c148e9d1fd1cc",
+          "supplier_pkh": "7a0456ef6c2e8b49a8a4da6824855a2b15f77e178b01cf251740958b"
         }
       ],
-      "prompt_file": "ds-flash-chat-3.prompt.json",
-      "prompt_hash": "d1027e0f67b9bfd0f9da5ce872c39f2d0eab6673147cb208f92c6b3c40b1cef8",
-      "prompt_bytes": 2238,
+      "prompt_file": "ds-flash-chat-3.prompt.v2.qwen4-35b-a3b.json",
+      "prompt_hash": "a9cdf375b5c99099fbb9d94b11425e2d25e9738a95ca9e168e4d4b357aa7c41a",
+      "prompt_bytes": 2308,
       "max_output_tokens": 262144,
       "api_key_env": "JURY_GATEWAY_KEY_DS_FLASH_CHAT_3"
     },
