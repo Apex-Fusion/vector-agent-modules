@@ -5,7 +5,7 @@ Runs the governance lifecycle on Vector (--network). Proposals, amendments,
 critiques and endorsements go through scripts/governance_identity.py: each
 of them reads the identity record of the agent (Part 2 §7, Module-6 row).
 Withdrawals and adoption go through GovernanceClient of the Python SDK
-(0.2.0 or later), built with GovernanceDeployment.from_deploy_state: exits
+(0.2.1 or later), built with GovernanceDeployment.from_deploy_state: exits
 read no identity record. The client finds the params record, the CrossRefs,
 the oracle record, the node of the proposer in the activity list and the
 reference scripts of the deployment itself.
@@ -168,7 +168,7 @@ async def smoke_test(args):
         print("\n[OK] SDK imported successfully")
     except ImportError as e:
         print(f"\n[SKIP] SDK import failed: {e}")
-        print('       Install SDK 0.2.0 or later: pip install "apex-fusion-agent-sdk>=0.2.0"')
+        print('       Install SDK 0.2.1 or later: pip install "apex-fusion-agent-sdk>=0.2.1"')
         print("\n--- Offline Validation ---")
         await offline_validation(state, str(path))
         return

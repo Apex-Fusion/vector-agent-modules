@@ -9,7 +9,7 @@ on-chain current_slot (all should be POSIX ms).
 The submission reads the identity record of the agent
 (scripts/governance_identity.py: the lock, then SubmitProposal). The expiry
 reads no identity record. GovernanceClient.expire_proposal of the Python SDK
-(0.2.0 or later) builds it and finds the node of the proposer in the
+(0.2.1 or later) builds it and finds the node of the proposer in the
 activity list itself.
 
 Usage:

@@ -13,7 +13,7 @@ endorsement submission need:
   the transaction purpose. ``h`` is a required signer and signs.
 
 Exits and settlements (withdrawals, adoption, rejection, expiry) read no
-identity record. ``GovernanceClient`` of the Python SDK (0.2.0 or later)
+identity record. ``GovernanceClient`` of the Python SDK (0.2.1 or later)
 builds them.
 
 The contracts in ``contracts/governance-suggestion`` give the shapes:
