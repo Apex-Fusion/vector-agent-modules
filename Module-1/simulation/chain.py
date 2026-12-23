@@ -693,10 +693,14 @@ def prepare_fee_payer_utxos(
 
 
 def get_wallet_utxos_no_collateral(context, wallet_addr):
-    """Get wallet UTxOs excluding the smallest pure-ADA UTxO (reserved for
+    """Get wallet UTxOs excluding one pure-ADA UTxO (reserved for
     collateral) and the outputs that hold a reference script: spending one
     would remove a reference script that other transactions use, and its
-    bytes add a fee that the builders do not estimate."""
+    bytes add a fee that the builders do not estimate.
+
+    The reserved UTxO is the smallest one of at least 5 AP3X, which
+    ``pick_pure_ada_collateral`` takes. A wallet with only one such UTxO
+    reserves its smallest UTxO, so that it can still pay."""
     utxos = [u for u in context.utxos(str(wallet_addr)) if u.output.script is None]
     pure_ada = []
     with_tokens = []
@@ -707,10 +711,10 @@ def get_wallet_utxos_no_collateral(context, wallet_addr):
             pure_ada.append(u)
     if not pure_ada:
         return utxos
-    # Reserve smallest pure-ADA UTxO for collateral
-    pure_ada.sort(key=lambda u: u.output.amount if isinstance(u.output.amount, int)
-                  else u.output.amount.coin)
-    return pure_ada[1:] + with_tokens
+    pure_ada.sort(key=_ada_lovelace)
+    usable = [u for u in pure_ada if _ada_lovelace(u) >= 5_000_000]
+    reserved = usable[0] if len(usable) > 1 else pure_ada[0]
+    return [u for u in pure_ada if u is not reserved] + with_tokens
 
 
 def evaluate_and_rebuild(

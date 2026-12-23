@@ -127,6 +127,25 @@ def test_wallet_inputs_leave_out_the_collateral_and_reference_script_outputs():
     assert sim_chain.get_wallet_utxos_no_collateral(Context(), wallet) == [plain, with_tokens]
 
 
+def test_wallet_inputs_leave_out_the_collateral_of_a_wallet_with_smaller_outputs():
+    sim_chain, _ = module1.simulation_modules(NETWORK)
+    wallet = Address(Key(b"wallet").vkey.hash(), network=Network.MAINNET)
+    small, collateral, plain = (
+        UTxO(txin(tag), TransactionOutput(wallet, Value(coin)))
+        for tag, coin in ((b"small", 1_762_790), (b"collateral", 6 * AP3X), (b"plain", 500 * AP3X)))
+
+    class Context:
+        def __init__(self, *utxos):
+            self._utxos = utxos
+
+        def utxos(self, _address):
+            return list(self._utxos)
+
+    assert sim_chain.get_wallet_utxos_no_collateral(Context(plain, small, collateral), wallet) == [small, plain]
+    # With only one output of 5 AP3X or more, that output pays.
+    assert sim_chain.get_wallet_utxos_no_collateral(Context(plain, small), wallet) == [plain]
+
+
 class FakeContext:
     """The context that the simulation builders read (no network)."""
 
