@@ -315,6 +315,9 @@ def protocol_parameters(raw: Mapping[str, Any]) -> ProtocolParameters:
         if "PlutusV3" not in cost_models:
             raise DeployError("the Ogmios protocol parameters have no Plutus V3 cost model")
         reference = raw["minFeeReferenceScripts"]
+        # Ogmios names this limit maxReferenceScriptsSize. Dingo, which serves the
+        # Ogmios API too, names it maxReferenceScriptsSizePerTransaction.
+        reference_limit = raw.get("maxReferenceScriptsSizePerTransaction") or raw["maxReferenceScriptsSize"]
         return ProtocolParameters(
             min_fee_constant=_lovelace(raw["minFeeConstant"]),
             min_fee_coefficient=int(raw["minFeeCoefficient"]),
@@ -344,7 +347,7 @@ def protocol_parameters(raw: Mapping[str, Any]) -> ProtocolParameters:
             coins_per_utxo_word=0,
             coins_per_utxo_byte=int(raw["minUtxoDepositCoefficient"]),
             cost_models=cost_models,
-            maximum_reference_scripts_size={"bytes": int(raw["maxReferenceScriptsSize"]["bytes"])},
+            maximum_reference_scripts_size={"bytes": int(reference_limit["bytes"])},
             min_fee_reference_scripts={
                 "base": float(reference["base"]),
                 "range": int(reference["range"]),
