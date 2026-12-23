@@ -567,6 +567,10 @@ def test_protocol_parameters_come_from_ogmios():
     assert len(pp.cost_models["PlutusV3"]) == len(ogmios.protocol["plutusCostModels"]["plutus:v3"])
     assert list(pp.cost_models["PlutusV3"].values()) == ogmios.protocol["plutusCostModels"]["plutus:v3"]
     assert pp.min_fee_reference_scripts == {"base": 15.0, "range": 25600, "multiplier": 1.2}
+    # Dingo serves the same result with another name for one limit.
+    renamed = dict(ogmios.protocol)
+    renamed["maxReferenceScriptsSizePerTransaction"] = renamed.pop("maxReferenceScriptsSize")
+    assert vd.protocol_parameters(renamed) == pp
     broken = dict(ogmios.protocol)
     del broken["stakeCredentialDeposit"]
     with pytest.raises(vd.DeployError, match="stakeCredentialDeposit"):
