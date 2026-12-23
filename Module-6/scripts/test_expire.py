@@ -13,7 +13,7 @@ same next_did; the contract refuses the node of another agent). The script
 reads the activity list from the chain (governance_identity
 .find_activity_list) and checks the node of the proposer of the proposal
 before the expiry. The expiry reads no identity record.
-GovernanceClient.expire_proposal of the Python SDK (0.2.0 or later) builds
+GovernanceClient.expire_proposal of the Python SDK (0.2.1 or later) builds
 it: the client finds the node, the GovernanceParams record, the CrossRefs
 output and the reference scripts of the deployment itself.
 
